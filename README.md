@@ -104,6 +104,22 @@ repos:
       - id: snyk-log4shell
 ```
 
+This hook was audited on 2026-12-10 against the latest Snyk CLI (1.1309.1):
+`snyk log4shell` is still a supported command, so the hook is kept.
+
+It is still needed alongside [snyk-test](#snyk-test) because the two commands
+look for Log4Shell in different places. `snyk log4shell` is meant for already
+built artifacts: it finds traces of the log4j library affected by Log4Shell
+(CVE-2021-44228) even if that library is not declared in the manifest files
+(such as `pom.xml` or `build.gradle`) - for example, when log4j is shaded or
+bundled into a `.jar`, `.war` or `.ear` file. `snyk test`, on the other hand,
+tests a project through its package manager manifest files, so it can only
+see dependencies that are declared there.
+
+So use this hook if you commit built Java artifacts. If your project is only
+built from source with manifest files, `snyk-test` already reports Log4Shell
+as a regular vulnerability and this hook adds nothing.
+
 ### snyk-test
 
 This hook runs [snyk test](https://docs.snyk.io/snyk-cli/commands/test) command.
