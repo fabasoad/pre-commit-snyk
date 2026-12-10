@@ -5,6 +5,23 @@
   entry: src/main.sh "snyk-code"
   language: script
   pass_filenames: false
+  types_or:
+    - c
+    - c++
+    - c#
+    - go
+    - java
+    - javascript
+    - jsx
+    - kotlin
+    - php
+    - python
+    - ruby
+    - scala
+    - swift
+    - ts
+    - tsx
+    - vb
   verbose: true
 
 - id: snyk-container
@@ -22,6 +39,8 @@
   entry: src/main.sh "snyk-iac"
   language: script
   pass_filenames: false
+  types_or: [terraform, yaml, json]
+  exclude: (^|/)(package(-lock)?\.json|npm-shrinkwrap\.json|composer\.(json|lock)|project(\.assets)?\.json|packages\.lock\.json|pnpm-lock\.yaml)$
   verbose: true
 
 - id: snyk-log4shell
@@ -30,6 +49,8 @@
   entry: src/main.sh "snyk-log4shell"
   language: script
   pass_filenames: false
+  files: \.(jar|war|ear)$
+  types: [file, binary]
   verbose: true
 
 - id: snyk-test
@@ -38,4 +59,8 @@
   entry: src/main.sh "snyk-test"
   language: script
   pass_filenames: false
+  # yamllint disable rule:line-length
+  files: (^|/)(package(-lock)?\.json|npm-shrinkwrap\.json|yarn\.lock|pnpm-(lock\.yaml|workspace\.yaml)|pom\.xml|build\.gradle(\.kts)?|gradle\.lockfile|build\.sbt|[^/]*requirements[^/]*\.txt|Pipfile(\.lock)?|setup\.py|pyproject\.toml|(poetry|uv)\.lock|Gemfile(\.lock)?|[^/]*\.gemspec|go\.(mod|sum)|Cargo\.(toml|lock)|composer\.(json|lock)|[^/]*\.(csproj|fsproj|vbproj|sln)|packages\.(config|lock\.json)|project(\.assets)?\.json|paket\.(dependencies|lock)|Podfile(\.lock)?|Package\.(swift|resolved)|mix\.(exs|lock))$
+  # yamllint enable rule:line-length
+  types: [file, text]
   verbose: true
