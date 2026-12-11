@@ -5,6 +5,7 @@
   entry: src/main.sh "snyk-code"
   language: script
   pass_filenames: false
+  require_serial: true
   types_or:
     - c
     - c++
@@ -30,6 +31,7 @@
   entry: src/main.sh "snyk-container"
   language: script
   pass_filenames: true
+  require_serial: true
   files: Dockerfile
   types: [file, text]
   minimum_pre_commit_version: "2.9.0"
@@ -40,6 +42,7 @@
   entry: src/main.sh "snyk-iac"
   language: script
   pass_filenames: false
+  require_serial: true
   types_or: [terraform, yaml, json]
   exclude: (^|/)(package(-lock)?\.json|npm-shrinkwrap\.json|composer\.(json|lock)|project(\.assets)?\.json|packages\.lock\.json|pnpm-lock\.yaml)$
   minimum_pre_commit_version: "2.9.0"
@@ -50,6 +53,7 @@
   entry: src/main.sh "snyk-log4shell"
   language: script
   pass_filenames: false
+  require_serial: true
   files: \.(jar|war|ear)$
   types: [file, binary]
   minimum_pre_commit_version: "2.9.0"
@@ -60,6 +64,7 @@
   entry: src/main.sh "snyk-test"
   language: script
   pass_filenames: false
+  require_serial: true
   # yamllint disable rule:line-length
   files: (^|/)(package(-lock)?\.json|npm-shrinkwrap\.json|yarn\.lock|pnpm-(lock\.yaml|workspace\.yaml)|pom\.xml|build\.gradle(\.kts)?|gradle\.lockfile|build\.sbt|[^/]*requirements[^/]*\.txt|Pipfile(\.lock)?|setup\.py|pyproject\.toml|(poetry|uv)\.lock|Gemfile(\.lock)?|[^/]*\.gemspec|go\.(mod|sum)|Cargo\.(toml|lock)|composer\.(json|lock)|[^/]*\.(csproj|fsproj|vbproj|sln)|packages\.(config|lock\.json)|project(\.assets)?\.json|paket\.(dependencies|lock)|Podfile(\.lock)?|Package\.(swift|resolved)|mix\.(exs|lock))$
   # yamllint enable rule:line-length
