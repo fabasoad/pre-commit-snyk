@@ -22,7 +22,7 @@
     - ts
     - tsx
     - vb
-  verbose: true
+  minimum_pre_commit_version: "2.9.0"
 
 - id: snyk-container
   name: Snyk Container
@@ -32,6 +32,7 @@
   pass_filenames: true
   files: Dockerfile
   types: [file, text]
+  minimum_pre_commit_version: "2.9.0"
 
 - id: snyk-iac
   name: Snyk IaC
@@ -41,7 +42,7 @@
   pass_filenames: false
   types_or: [terraform, yaml, json]
   exclude: (^|/)(package(-lock)?\.json|npm-shrinkwrap\.json|composer\.(json|lock)|project(\.assets)?\.json|packages\.lock\.json|pnpm-lock\.yaml)$
-  verbose: true
+  minimum_pre_commit_version: "2.9.0"
 
 - id: snyk-log4shell
   name: Snyk log4shell
@@ -51,7 +52,7 @@
   pass_filenames: false
   files: \.(jar|war|ear)$
   types: [file, binary]
-  verbose: true
+  minimum_pre_commit_version: "2.9.0"
 
 - id: snyk-test
   name: Snyk Test
@@ -63,4 +64,4 @@
   files: (^|/)(package(-lock)?\.json|npm-shrinkwrap\.json|yarn\.lock|pnpm-(lock\.yaml|workspace\.yaml)|pom\.xml|build\.gradle(\.kts)?|gradle\.lockfile|build\.sbt|[^/]*requirements[^/]*\.txt|Pipfile(\.lock)?|setup\.py|pyproject\.toml|(poetry|uv)\.lock|Gemfile(\.lock)?|[^/]*\.gemspec|go\.(mod|sum)|Cargo\.(toml|lock)|composer\.(json|lock)|[^/]*\.(csproj|fsproj|vbproj|sln)|packages\.(config|lock\.json)|project(\.assets)?\.json|paket\.(dependencies|lock)|Podfile(\.lock)?|Package\.(swift|resolved)|mix\.(exs|lock))$
   # yamllint enable rule:line-length
   types: [file, text]
-  verbose: true
+  minimum_pre_commit_version: "2.9.0"

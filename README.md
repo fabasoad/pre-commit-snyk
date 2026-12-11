@@ -44,6 +44,7 @@ hook:
 - [bash >=4.0](https://www.gnu.org/software/bash/)
 - [curl](https://curl.se/)
 - [jq](https://jqlang.github.io/jq/)
+- [pre-commit >=2.9.0](https://pre-commit.com/)
 
 ## Hooks
 
@@ -51,6 +52,9 @@ hook:
 
 > `<rev>` in the examples below, is the latest revision tag from [fabasoad/pre-commit-snyk](https://github.com/fabasoad/pre-commit-snyk/releases)
 > repository.
+
+Hook output is shown only when a hook fails. To always show it, set
+`verbose: true` for the hook in your `.pre-commit-config.yaml`.
 
 ### snyk-code
 
