@@ -33,8 +33,10 @@
 ## How it works?
 
 At first hook tries to use globally installed `snyk` tool. And if it doesn't exist
-then hook installs `snyk` into a `.fabasoad/pre-commit-snyk` temporary directory
-that will be removed after scanning is completed.
+then hook installs `snyk-<version>` into a `.fabasoad/pre-commit-snyk` temporary
+directory that will be removed after scanning is completed. Cached files are
+keyed by version, so requesting another [Snyk version](#snyk-version) downloads
+that version instead of reusing a stale cache.
 
 ## Prerequisites
 
@@ -278,8 +280,9 @@ globally installed, otherwise globally installed `snyk` takes precedence.
 With this parameter you can choose either to keep cache directory (`.fabasoad/pre-commit-snyk`),
 or to remove it. By default, it removes cache directory. With `false` parameter
 cache directory will not be removed which means that if `snyk` is not installed
-globally every subsequent run won't download `snyk` again. Don't forget to add
-cache directory into the `.gitignore` file.
+globally every subsequent run won't download `snyk` again, as long as the
+requested version does not change. Don't forget to add cache directory into the
+`.gitignore` file.
 
 - Parameter name: `--clean-cache`
 - Environment variable: `PRE_COMMIT_SNYK_CLEAN_CACHE`
