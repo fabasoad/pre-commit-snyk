@@ -1,5 +1,9 @@
 #!/usr/bin/env sh
 
+_fetch_latest_version() {
+  curl -sSfL "https://static.snyk.io/cli/latest/version"
+}
+
 download_snyk() {
   target_path="${1}"
   version="${2}"
@@ -50,13 +54,23 @@ install() {
       fabasoad_log "error" "${err_msg}"
       exit 1
     fi
-    snyk_path="${CONFIG_CACHE_APP_BIN_DIR}/snyk"
+    version="${PRE_COMMIT_SNYK_SNYK_VERSION}"
+    if [ "${version}" = "latest" ]; then
+      version="$(_fetch_latest_version)"
+    fi
+    if [ -z "${version}" ]; then
+      fabasoad_log "error" "Failed to fetch the latest Snyk version."
+      exit 1
+    fi
+    # Cache file name is keyed by version, so that a binary cached for one
+    # Snyk version is never reused when another version is requested
+    snyk_path="${CONFIG_CACHE_APP_BIN_DIR}/snyk-${version}"
     mkdir -p "${CONFIG_CACHE_APP_BIN_DIR}"
     if [ -f "${snyk_path}" ]; then
       fabasoad_log "debug" "Snyk is found at ${snyk_path}. Installation skipped"
     else
-      fabasoad_log "debug" "Snyk is not found. Downloading ${PRE_COMMIT_SNYK_SNYK_VERSION} version..."
-      download_snyk "${snyk_path}" "${PRE_COMMIT_SNYK_SNYK_VERSION}"
+      fabasoad_log "debug" "Snyk is not found. Downloading ${version} version..."
+      download_snyk "${snyk_path}" "${version}"
       fabasoad_log "debug" "Downloading completed"
     fi
   fi
